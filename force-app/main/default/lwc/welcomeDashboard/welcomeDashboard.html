@@ -1,0 +1,22 @@
+
+<template>
+    <lightning-card title="Welcome Dashboard">
+        <div class="slds-p-around_medium">
+
+            <h2>{message}</h2>
+
+            <h3 class="slds-m-top_medium">
+                Account List
+            </h3>
+
+            <template for:each={accounts} for:item="acc">
+                <p key={acc.Id}>{acc.Name}</p>
+            </template>
+
+            <template lwc:if={error}>
+                <p>Unable to load Accounts.</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
